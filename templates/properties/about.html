@@ -1,0 +1,418 @@
+{% extends 'base.html' %}
+
+{% block title %}Sobre Nosotros - Monterrosa Propiedades{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="py-5 mt-5" style="background-color: var(--light-gray);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-5 fw-bold mb-4">Sobre Monterrosa Propiedades</h1>
+                <p class="lead text-muted">Conoce nuestra historia, valores y el equipo que hace posible encontrar tu hogar ideal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="fade-in">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Nuestra historia" class="img-fluid rounded shadow">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="ps-lg-5">
+                    <h2 class="display-6 fw-bold mb-4 fade-in">Nuestra Historia</h2>
+                    <p class="lead mb-4 fade-in">
+                        Monterrosa Propiedades nació en 2014 con una visión clara: revolucionar la experiencia inmobiliaria 
+                        brindando un servicio personalizado, transparente y profesional.
+                    </p>
+                    <p class="mb-4 fade-in">
+                        Fundada por María Monterrosa, una profesional con más de 15 años de experiencia en el sector inmobiliario, 
+                        nuestra empresa ha crecido hasta convertirse en una de las corredoras más confiables de la región.
+                    </p>
+                    <p class="mb-4 fade-in">
+                        A lo largo de estos años, hemos ayudado a más de 500 familias a encontrar su hogar ideal y hemos 
+                        gestionado transacciones por un valor superior a los $50 millones de dólares.
+                    </p>
+                    <div class="fade-in">
+                        <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+                            Conoce Nuestros Servicios
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission, Vision, Values -->
+<section class="section-padding" style="background-color: var(--light-gray);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="text-center h-100 fade-in">
+                    <div class="mb-4">
+                        <i class="fas fa-bullseye fa-4x" style="color: var(--primary-color);"></i>
+                    </div>
+                    <h3 class="mb-3">Misión</h3>
+                    <p class="text-muted">
+                        Facilitar el proceso de compra, venta y alquiler de propiedades, brindando un servicio 
+                        excepcional que supere las expectativas de nuestros clientes y construya relaciones duraderas 
+                        basadas en la confianza y la transparencia.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="text-center h-100 fade-in">
+                    <div class="mb-4">
+                        <i class="fas fa-eye fa-4x" style="color: var(--primary-color);"></i>
+                    </div>
+                    <h3 class="mb-3">Visión</h3>
+                    <p class="text-muted">
+                        Ser la empresa inmobiliaria líder en la región, reconocida por nuestra excelencia en el servicio, 
+                        innovación tecnológica y compromiso con el desarrollo sostenible de las comunidades donde operamos.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="text-center h-100 fade-in">
+                    <div class="mb-4">
+                        <i class="fas fa-heart fa-4x" style="color: var(--primary-color);"></i>
+                    </div>
+                    <h3 class="mb-3">Valores</h3>
+                    <p class="text-muted">
+                        Integridad, transparencia, profesionalismo, compromiso con el cliente, innovación y 
+                        responsabilidad social son los pilares que guían cada una de nuestras acciones y decisiones.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-6 fw-bold mb-4 fade-in">Nuestro Equipo</h2>
+                <p class="lead text-muted fade-in">
+                    Conoce a los profesionales que hacen posible nuestro éxito y están comprometidos con ayudarte 
+                    a encontrar la propiedad perfecta.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm text-center fade-in">
+                    <div class="card-body p-4">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                             alt="María Monterrosa" class="rounded-circle mb-3" width="120" height="120" style="object-fit: cover;">
+                        <h4 class="card-title">María Monterrosa</h4>
+                        <p class="text-muted mb-3">Fundadora y Directora General</p>
+                        <p class="card-text">
+                            Con más de 15 años de experiencia en el sector inmobiliario, María lidera nuestro equipo 
+                            con pasión y dedicación, asegurando que cada cliente reciba el mejor servicio.
+                        </p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm text-center fade-in">
+                    <div class="card-body p-4">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                             alt="Carlos Rodríguez" class="rounded-circle mb-3" width="120" height="120" style="object-fit: cover;">
+                        <h4 class="card-title">Carlos Rodríguez</h4>
+                        <p class="text-muted mb-3">Gerente de Ventas</p>
+                        <p class="card-text">
+                            Especialista en propiedades residenciales con un enfoque en brindar asesoría personalizada 
+                            para cada cliente. Su experiencia garantiza transacciones exitosas.
+                        </p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm text-center fade-in">
+                    <div class="card-body p-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                             alt="Ana García" class="rounded-circle mb-3" width="120" height="120" style="object-fit: cover;">
+                        <h4 class="card-title">Ana García</h4>
+                        <p class="text-muted mb-3">Especialista en Alquileres</p>
+                        <p class="card-text">
+                            Experta en el mercado de alquileres, Ana se encarga de conectar inquilinos con propietarios, 
+                            asegurando acuerdos beneficiosos para ambas partes.
+                        </p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics -->
+<section class="section-padding" style="background: linear-gradient(135deg, var(--primary-color) 0%, #1e4129 100%); color: white;">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="fade-in">
+                    <h2 class="display-4 fw-bold mb-2" style="color: var(--secondary-color);">10+</h2>
+                    <h5>Años de Experiencia</h5>
+                    <p class="mb-0">Consolidando nuestra presencia en el mercado inmobiliario</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="fade-in">
+                    <h2 class="display-4 fw-bold mb-2" style="color: var(--secondary-color);">500+</h2>
+                    <h5>Familias Satisfechas</h5>
+                    <p class="mb-0">Hemos ayudado a encontrar el hogar perfecto</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="fade-in">
+                    <h2 class="display-4 fw-bold mb-2" style="color: var(--secondary-color);">$50M+</h2>
+                    <h5>En Transacciones</h5>
+                    <p class="mb-0">Valor total de propiedades gestionadas</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="fade-in">
+                    <h2 class="display-4 fw-bold mb-2" style="color: var(--secondary-color);">98%</h2>
+                    <h5>Satisfacción del Cliente</h5>
+                    <p class="mb-0">Nuestros clientes recomiendan nuestros servicios</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-6 fw-bold mb-4 fade-in">¿Por qué elegir Monterrosa Propiedades?</h2>
+                <p class="lead text-muted fade-in">
+                    Nuestro compromiso va más allá de una simple transacción inmobiliaria. 
+                    Construimos relaciones duraderas basadas en la confianza.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex fade-in">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" 
+                             style="width: 60px; height: 60px;">
+                            <i class="fas fa-award text-white fa-2x"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h4>Experiencia Comprobada</h4>
+                        <p class="text-muted">
+                            Más de una década en el mercado inmobiliario nos respalda. Conocemos cada detalle 
+                            del proceso y anticipamos las necesidades de nuestros clientes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex fade-in">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" 
+                             style="width: 60px; height: 60px;">
+                            <i class="fas fa-handshake text-white fa-2x"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h4>Servicio Personalizado</h4>
+                        <p class="text-muted">
+                            Cada cliente es único. Adaptamos nuestros servicios a tus necesidades específicas 
+                            y te acompañamos en cada paso del proceso.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex fade-in">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" 
+                             style="width: 60px; height: 60px;">
+                            <i class="fas fa-shield-alt text-white fa-2x"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h4>Transparencia Total</h4>
+                        <p class="text-muted">
+                            Sin sorpresas ni costos ocultos. Te informamos sobre cada aspecto de la transacción 
+                            para que tomes decisiones informadas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex fade-in">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" 
+                             style="width: 60px; height: 60px;">
+                            <i class="fas fa-clock text-white fa-2x"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h4>Disponibilidad 24/7</h4>
+                        <p class="text-muted">
+                            Entendemos que las oportunidades inmobiliarias no esperan. Por eso estamos disponibles 
+                            cuando nos necesites.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section-padding" style="background-color: var(--light-gray);">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-6 fw-bold mb-4 fade-in">Lo que dicen nuestros clientes</h2>
+                <p class="lead text-muted fade-in">
+                    La satisfacción de nuestros clientes es nuestro mayor logro.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="card-text">
+                            "Excelente servicio. María y su equipo nos ayudaron a encontrar la casa perfecta para 
+                            nuestra familia. Muy profesionales y siempre disponibles para resolver nuestras dudas."
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                 alt="Cliente" class="rounded-circle me-3" width="50" height="50" style="object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0">Juan Pérez</h6>
+                                <small class="text-muted">Cliente satisfecho</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="card-text">
+                            "Vendimos nuestra propiedad en tiempo récord gracias a la estrategia de marketing de 
+                            Monterrosa Propiedades. Altamente recomendados."
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                 alt="Cliente" class="rounded-circle me-3" width="50" height="50" style="object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0">Laura Martínez</h6>
+                                <small class="text-muted">Cliente satisfecha</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="card-text">
+                            "Proceso transparente y sin complicaciones. El equipo de Monterrosa nos guió en cada 
+                            paso de la compra de nuestro primer departamento."
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                 alt="Cliente" class="rounded-circle me-3" width="50" height="50" style="object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0">Roberto Silva</h6>
+                                <small class="text-muted">Cliente satisfecho</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color) 0%, #1e4129 100%); color: white;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h3 class="display-6 fw-bold mb-3 fade-in">¿Listo para trabajar con nosotros?</h3>
+                <p class="lead mb-0 fade-in">
+                    Contáctanos hoy mismo y descubre por qué somos la mejor opción para tus necesidades inmobiliarias.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="fade-in">
+                    <a href="{% url 'contact' %}" class="btn btn-secondary btn-lg me-3">
+                        <i class="fas fa-phone me-2"></i>Contactar Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

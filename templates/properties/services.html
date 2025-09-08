@@ -1,0 +1,416 @@
+{% extends 'base.html' %}
+
+{% block title %}Servicios - Monterrosa Propiedades{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="py-5 mt-5" style="background-color: var(--light-gray);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-5 fw-bold mb-4">Nuestros Servicios</h1>
+                <p class="lead text-muted">Ofrecemos una gama completa de servicios inmobiliarios para satisfacer todas tus necesidades.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Services -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <!-- Compra y Venta -->
+            <div class="col-lg-6 mb-5">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-5">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid h-100 w-100" style="object-fit: cover;" alt="Compra y Venta">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body p-4 h-100 d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="fas fa-home fa-3x" style="color: var(--primary-color);"></i>
+                                </div>
+                                <h3 class="card-title">Compra y Venta</h3>
+                                <p class="card-text flex-grow-1">
+                                    Te acompañamos en todo el proceso de compra o venta de tu propiedad. 
+                                    Desde la evaluación inicial hasta el cierre de la transacción.
+                                </p>
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-success me-2"></i>Evaluación de mercado</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Marketing profesional</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Negociación experta</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Gestión de documentos</li>
+                                </ul>
+                                <a href="{% url 'contact' %}" class="btn btn-primary">Más Información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alquileres -->
+            <div class="col-lg-6 mb-5">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-5">
+                            <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid h-100 w-100" style="object-fit: cover;" alt="Alquileres">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body p-4 h-100 d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="fas fa-key fa-3x" style="color: var(--primary-color);"></i>
+                                </div>
+                                <h3 class="card-title">Alquileres</h3>
+                                <p class="card-text flex-grow-1">
+                                    Encuentra el alquiler perfecto o gestiona tu propiedad de inversión con 
+                                    nuestro servicio especializado en alquileres.
+                                </p>
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-success me-2"></i>Búsqueda personalizada</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Verificación de inquilinos</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Contratos legales</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Gestión de propiedades</li>
+                                </ul>
+                                <a href="{% url 'contact' %}" class="btn btn-primary">Más Información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tasaciones -->
+            <div class="col-lg-6 mb-5">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-5">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid h-100 w-100" style="object-fit: cover;" alt="Tasaciones">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body p-4 h-100 d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="fas fa-calculator fa-3x" style="color: var(--primary-color);"></i>
+                                </div>
+                                <h3 class="card-title">Tasaciones</h3>
+                                <p class="card-text flex-grow-1">
+                                    Evaluaciones profesionales y precisas del valor de tu propiedad realizadas 
+                                    por expertos certificados en el mercado local.
+                                </p>
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-success me-2"></i>Análisis de mercado</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Inspección detallada</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Reporte profesional</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Certificación oficial</li>
+                                </ul>
+                                <a href="{% url 'contact' %}" class="btn btn-primary">Más Información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Asesoría Legal -->
+            <div class="col-lg-6 mb-5">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-5">
+                            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 class="img-fluid h-100 w-100" style="object-fit: cover;" alt="Asesoría Legal">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body p-4 h-100 d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="fas fa-balance-scale fa-3x" style="color: var(--primary-color);"></i>
+                                </div>
+                                <h3 class="card-title">Asesoría Legal</h3>
+                                <p class="card-text flex-grow-1">
+                                    Soporte legal completo para todas tus transacciones inmobiliarias con 
+                                    abogados especializados en derecho inmobiliario.
+                                </p>
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-success me-2"></i>Revisión de contratos</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Due diligence</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Gestión de escrituras</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Resolución de conflictos</li>
+                                </ul>
+                                <a href="{% url 'contact' %}" class="btn btn-primary">Más Información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Additional Services -->
+<section class="section-padding" style="background-color: var(--light-gray);">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-6 fw-bold mb-4 fade-in">Servicios Adicionales</h2>
+                <p class="lead text-muted fade-in">
+                    Complementamos nuestros servicios principales con soluciones adicionales para una experiencia completa.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-camera fa-3x" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <h4 class="card-title">Fotografía Profesional</h4>
+                        <p class="card-text">
+                            Sesiones fotográficas profesionales para destacar las mejores características 
+                            de tu propiedad y atraer más compradores.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-paint-roller fa-3x" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <h4 class="card-title">Home Staging</h4>
+                        <p class="card-text">
+                            Preparación y decoración de espacios para maximizar el atractivo de tu propiedad 
+                            y acelerar la venta.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-chart-line fa-3x" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <h4 class="card-title">Análisis de Inversión</h4>
+                        <p class="card-text">
+                            Evaluación de oportunidades de inversión inmobiliaria con análisis detallado 
+                            de rentabilidad y riesgo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-handshake fa-3x" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <h4 class="card-title">Mediación</h4>
+                        <p class="card-text">
+                            Servicios de mediación para resolver conflictos entre compradores, vendedores, 
+                            propietarios e inquilinos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-tools fa-3x" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <h4 class="card-title">Inspecciones</h4>
+                        <p class="card-text">
+                            Inspecciones técnicas detalladas de propiedades para identificar posibles 
+                            problemas antes de la compra.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center fade-in">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-graduation-cap fa-3x" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <h4 class="card-title">Educación al Cliente</h4>
+                        <p class="card-text">
+                            Talleres y seminarios sobre el mercado inmobiliario, procesos de compra-venta 
+                            y tendencias del sector.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-6 fw-bold mb-4 fade-in">Nuestro Proceso</h2>
+                <p class="lead text-muted fade-in">
+                    Un proceso estructurado y transparente que garantiza resultados exitosos.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center fade-in">
+                    <div class="position-relative mb-4">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" 
+                             style="width: 80px; height: 80px;">
+                            <span class="text-white fw-bold fs-3">1</span>
+                        </div>
+                    </div>
+                    <h4>Consulta Inicial</h4>
+                    <p class="text-muted">
+                        Reunión para entender tus necesidades, objetivos y establecer expectativas claras.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center fade-in">
+                    <div class="position-relative mb-4">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" 
+                             style="width: 80px; height: 80px;">
+                            <span class="text-white fw-bold fs-3">2</span>
+                        </div>
+                    </div>
+                    <h4>Análisis y Estrategia</h4>
+                    <p class="text-muted">
+                        Evaluación del mercado y desarrollo de una estrategia personalizada para tu situación.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center fade-in">
+                    <div class="position-relative mb-4">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" 
+                             style="width: 80px; height: 80px;">
+                            <span class="text-white fw-bold fs-3">3</span>
+                        </div>
+                    </div>
+                    <h4>Ejecución</h4>
+                    <p class="text-muted">
+                        Implementación de la estrategia con seguimiento constante y comunicación regular.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center fade-in">
+                    <div class="position-relative mb-4">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" 
+                             style="width: 80px; height: 80px;">
+                            <span class="text-white fw-bold fs-3">4</span>
+                        </div>
+                    </div>
+                    <h4>Cierre Exitoso</h4>
+                    <p class="text-muted">
+                        Finalización de la transacción con todos los documentos en orden y seguimiento post-venta.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="section-padding" style="background-color: var(--light-gray);">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-6 fw-bold mb-4 fade-in">Tarifas Transparentes</h2>
+                <p class="lead text-muted fade-in">
+                    Sin sorpresas ni costos ocultos. Conoce nuestras tarifas desde el primer día.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 fade-in">
+                    <div class="card-body p-4 text-center">
+                        <h3 class="card-title">Ventas</h3>
+                        <div class="display-6 fw-bold mb-3" style="color: var(--primary-color);">3%</div>
+                        <p class="text-muted mb-4">Comisión sobre el valor de venta</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Marketing completo</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Fotografía profesional</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Negociación experta</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Gestión legal</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 fade-in">
+                    <div class="card-body p-4 text-center">
+                        <h3 class="card-title">Alquileres</h3>
+                        <div class="display-6 fw-bold mb-3" style="color: var(--primary-color);">1 mes</div>
+                        <p class="text-muted mb-4">Equivalente a un mes de alquiler</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Búsqueda de inquilinos</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Verificación de referencias</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Contrato legal</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Gestión de depósitos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 fade-in">
+                    <div class="card-body p-4 text-center">
+                        <h3 class="card-title">Tasaciones</h3>
+                        <div class="display-6 fw-bold mb-3" style="color: var(--primary-color);">$200</div>
+                        <p class="text-muted mb-4">Tarifa fija por tasación</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Inspección completa</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Análisis de mercado</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Reporte detallado</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Certificación oficial</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color) 0%, #1e4129 100%); color: white;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h3 class="display-6 fw-bold mb-3 fade-in">¿Necesitas alguno de nuestros servicios?</h3>
+                <p class="lead mb-0 fade-in">
+                    Contáctanos para una consulta gratuita y descubre cómo podemos ayudarte a alcanzar tus objetivos inmobiliarios.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="fade-in">
+                    <a href="{% url 'contact' %}" class="btn btn-secondary btn-lg me-3">
+                        <i class="fas fa-phone me-2"></i>Consulta Gratuita
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

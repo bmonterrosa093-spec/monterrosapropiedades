@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+
+{% block title %}Propiedades - Monterrosa Propiedades{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="py-5 mt-5" style="background-color: var(--light-gray);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-5 fw-bold mb-4">Nuestras Propiedades</h1>
+                <p class="lead text-muted">Explora nuestra amplia selección de propiedades disponibles para compra y alquiler.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filters Section -->
+<section class="py-4" style="background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <div class="container">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-2">
+                <label for="type" class="form-label">Tipo de Propiedad</label>
+                <select name="type" id="type" class="form-select">
+                    <option value="">Todos los tipos</option>
+                    <option value="casa" {% if request.GET.type == 'casa' %}selected{% endif %}>Casa</option>
+                    <option value="departamento" {% if request.GET.type == 'departamento' %}selected{% endif %}>Departamento</option>
+                    <option value="terreno" {% if request.GET.type == 'terreno' %}selected{% endif %}>Terreno</option>
+                    <option value="local" {% if request.GET.type == 'local' %}selected{% endif %}>Local Comercial</option>
+                    <option value="oficina" {% if request.GET.type == 'oficina' %}selected{% endif %}>Oficina</option>
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <label for="transaction" class="form-label">Transacción</label>
+                <select name="transaction" id="transaction" class="form-select">
+                    <option value="">Venta y Alquiler</option>
+                    <option value="venta" {% if request.GET.transaction == 'venta' %}selected{% endif %}>Venta</option>
+                    <option value="alquiler" {% if request.GET.transaction == 'alquiler' %}selected{% endif %}>Alquiler</option>
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <label for="bedrooms" class="form-label">Dormitorios</label>
+                <select name="bedrooms" id="bedrooms" class="form-select">
+                    <option value="">Cualquier cantidad</option>
+                    <option value="1" {% if request.GET.bedrooms == '1' %}selected{% endif %}>1+</option>
+                    <option value="2" {% if request.GET.bedrooms == '2' %}selected{% endif %}>2+</option>
+                    <option value="3" {% if request.GET.bedrooms == '3' %}selected{% endif %}>3+</option>
+                    <option value="4" {% if request.GET.bedrooms == '4' %}selected{% endif %}>4+</option>
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <label for="min_price" class="form-label">Precio Mínimo</label>
+                <input type="number" name="min_price" id="min_price" class="form-control" 
+                       placeholder="0" value="{{ request.GET.min_price }}">
+            </div>
+            
+            <div class="col-md-2">
+                <label for="max_price" class="form-label">Precio Máximo</label>
+                <input type="number" name="max_price" id="max_price" class="form-control" 
+                       placeholder="Sin límite" value="{{ request.GET.max_price }}">
+            </div>
+            
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search me-2"></i>Filtrar
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Properties Grid -->
+<section class="section-padding">
+    <div class="container">
+        {% if properties %}
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <p class="text-muted">
+                        Mostrando {{ properties|length }} de {{ paginator.count }} propiedades
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-secondary active" id="grid-view">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" id="list-view">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row" id="properties-container">
+                {% for property in properties %}
+                <div class="col-lg-4 col-md-6 mb-4 property-item">
+                    <div class="card property-card fade-in">
+                        {% if property.main_image %}
+                            <img src="{{ property.main_image.url }}" class="card-img-top" alt="{{ property.title }}">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                 class="card-img-top" alt="{{ property.title }}">
+                        {% endif %}
+                        
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="property-price">{{ property.get_price_display }}</div>
+                                {% if property.is_featured %}
+                                    <span class="badge bg-warning text-dark">Destacada</span>
+                                {% endif %}
+                            </div>
+                            
+                            <h5 class="card-title">{{ property.title }}</h5>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                {{ property.neighborhood }}, {{ property.city }}
+                            </p>
+                            
+                            <p class="card-text text-muted">
+                                {{ property.description|truncatewords:15 }}
+                            </p>
+                            
+                            <div class="property-features mb-3">
+                                {% if property.bedrooms %}
+                                <div class="property-feature">
+                                    <i class="fas fa-bed"></i>
+                                    <span>{{ property.bedrooms }}</span>
+                                </div>
+                                {% endif %}
+                                
+                                {% if property.bathrooms %}
+                                <div class="property-feature">
+                                    <i class="fas fa-bath"></i>
+                                    <span>{{ property.bathrooms }}</span>
+                                </div>
+                                {% endif %}
+                                
+                                {% if property.area_total %}
+                                <div class="property-feature">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span>{{ property.area_total }}m²</span>
+                                </div>
+                                {% endif %}
+                                
+                                {% if property.parking_spaces %}
+                                <div class="property-feature">
+                                    <i class="fas fa-car"></i>
+                                    <span>{{ property.parking_spaces }}</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'property_detail' property.pk %}" class="btn btn-primary flex-fill">
+                                    Ver Detalles
+                                </a>
+                                <a href="{% url 'contact' %}?property={{ property.pk }}" class="btn btn-outline-primary">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            {% if is_paginated %}
+            <div class="row">
+                <div class="col-12">
+                    <nav aria-label="Navegación de propiedades">
+                        <ul class="pagination justify-content-center">
+                            {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1">
+                                        <i class="fas fa-angle-double-left"></i>
+                                    </a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">
+                                        <i class="fas fa-angle-left"></i>
+                                    </a>
+                                </li>
+                            {% endif %}
+                            
+                            {% for num in page_obj.paginator.page_range %}
+                                {% if page_obj.number == num %}
+                                    <li class="page-item active">
+                                        <span class="page-link">{{ num }}</span>
+                                    </li>
+                                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ num }}">{{ num }}</a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                            
+                            {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">
+                                        <i class="fas fa-angle-right"></i>
+                                    </a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}">
+                                        <i class="fas fa-angle-double-right"></i>
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            {% endif %}
+            
+        {% else %}
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="py-5">
+                        <i class="fas fa-search fa-4x text-muted mb-4"></i>
+                        <h3>No se encontraron propiedades</h3>
+                        <p class="text-muted mb-4">
+                            No hay propiedades que coincidan con los filtros seleccionados. 
+                            Intenta ajustar los criterios de búsqueda.
+                        </p>
+                        <a href="{% url 'property_list' %}" class="btn btn-primary">
+                            Ver Todas las Propiedades
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background-color: var(--light-gray);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h3 class="fw-bold mb-3">¿No encuentras lo que buscas?</h3>
+                <p class="lead mb-0">Contáctanos y te ayudaremos a encontrar la propiedad perfecta para ti.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-phone me-2"></i>Contactar Ahora
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const gridView = document.getElementById('grid-view');
+    const listView = document.getElementById('list-view');
+    const container = document.getElementById('properties-container');
+    
+    listView.addEventListener('click', function() {
+        gridView.classList.remove('active');
+        listView.classList.add('active');
+        container.classList.add('list-view');
+        
+        // Change column classes for list view
+        const items = container.querySelectorAll('.property-item');
+        items.forEach(item => {
+            item.className = 'col-12 mb-4 property-item';
+        });
+    });
+    
+    gridView.addEventListener('click', function() {
+        listView.classList.remove('active');
+        gridView.classList.add('active');
+        container.classList.remove('list-view');
+        
+        // Change column classes for grid view
+        const items = container.querySelectorAll('.property-item');
+        items.forEach(item => {
+            item.className = 'col-lg-4 col-md-6 mb-4 property-item';
+        });
+    });
+});
+</script>
+{% endblock %}
+
